@@ -1,5 +1,7 @@
 # User Guide
 
+On a computer, open the photo upload tab and choose **Open webcam**. Allow camera access, frame the question and choose **Take photo**. Retake it or choose **Use photo** to crop it. Previewing and retaking stay in the browser. Taking a photo or closing the dialog releases the camera. Use HTTPS when connecting from another computer, or localhost on the computer running the notebook.
+
 ## Create a notebook
 
 When creating a notebook, choose its school stage (primary, junior high, senior high or university) and subject. They decide which knowledge-point library the AI uses and cannot be changed later, so keep separate notebooks per stage and subject.

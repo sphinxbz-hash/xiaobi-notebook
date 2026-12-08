@@ -7,6 +7,7 @@ import { useUploadZone, isScreenshotSupported } from "@/lib/hooks/use-upload-fil
 import { DragDropArea } from "./upload-zone/drag-drop-area";
 import { HiddenFileInputs, ImageSourceButtons } from "./upload-zone/image-source-buttons";
 import { PasteButton, ScreenshotButton } from "./upload-zone/paste-screenshot-buttons";
+import { WebcamButton } from "./upload-zone/webcam-button";
 
 interface UploadZoneProps {
     onImageSelect: (file: File) => void;  // 改为传递 File 对象
@@ -58,6 +59,7 @@ export function UploadZone({ onImageSelect, onImagesSelect, isAnalyzing, source 
                 isAnalyzing={zone.isAnalyzing}
             />
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-start justify-center gap-4">
+                {zone.isClient && <WebcamButton disabled={isAnalyzing} onSelect={onImageSelect} />}
                 {/* 剪贴板粘贴按钮 - 只在客户端渲染 */}
                 {zone.isClient && (
                     <PasteButton

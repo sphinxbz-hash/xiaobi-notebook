@@ -2,7 +2,15 @@
   <img src="public/icons/icon.png" width="128" height="128" alt="小马错题本应用图标">
 </p>
 
-# 小马错题本 (PonyNote)
+# 小毕错题本 (Xiaobi Notebook)
+
+本项目基于 [小马错题本 v2026.12.5](https://github.com/margrop/wrong-notebook/tree/v2026.12.5)，保留 MIT 许可证及原作者署名。小毕版新增电脑网页摄像头拍题和独立的 Windows 本地部署包。
+
+在电脑上打开错题本，进入「拍照上传」，点「打开电脑摄像头」并允许访问。拍下题目后可以重拍，点「使用照片」进入裁剪。摄像头在拍完或关闭窗口后释放。使用本机地址或 HTTPS 访问。
+
+[下载小毕版 Windows x64 部署包](https://github.com/sphinxbz-hash/xiaobi-notebook/releases) · [从源码构建部署包](packaging/xiaobi-windows/README.md)
+
+## 上游项目介绍与其他平台
 
 **简体中文** | [English](README.en.md)
 
