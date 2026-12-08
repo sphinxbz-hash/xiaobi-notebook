@@ -2,7 +2,15 @@
   <img src="public/icons/icon.png" width="128" height="128" alt="PonyNote app icon">
 </p>
 
-# PonyNote (小马错题本)
+# Xiaobi Notebook (小毕错题本)
+
+This fork of [PonyNote v2026.12.5](https://github.com/margrop/wrong-notebook/tree/v2026.12.5) retains the MIT license and original credits. It adds desktop webcam capture and a Windows installer for local use.
+
+In the photo upload tab, choose **Open webcam**, allow camera access, and take a photo. Choose **Retake** or **Use photo** to continue to the crop editor. Capture and closing the dialog both release the camera. Use localhost or HTTPS.
+
+[Download Xiaobi for Windows x64](https://github.com/sphinxbz-hash/xiaobi-notebook/releases) · [Build the installer](packaging/xiaobi-windows/README.md)
+
+## Upstream overview and other platforms
 
 [简体中文](README.md) | **English**
 

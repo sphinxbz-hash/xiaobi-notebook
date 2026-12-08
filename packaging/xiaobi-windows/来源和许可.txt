@@ -1,0 +1,11 @@
+小毕错题本基于 margrop/wrong-notebook（PonyNote）v2026.12.5，调整了显示名称、图标和本地部署方式。
+上游项目：https://github.com/margrop/wrong-notebook/tree/v2026.12.5
+Copyright (c) 2025 wttwins
+Copyright (c) 2026 margrop
+上游 MIT 许可证全文：server/node_modules/wrong-notebook/LICENSE
+
+随附 Node.js v24.22.3（Windows x64），许可及第三方声明见 node/LICENSE。
+各依赖包的许可证随 server/node_modules 一并提供。
+HEIC/HEIF 转换库的许可证、对应源码和构建说明见 server/node_modules/wrong-notebook/public/third-party-licenses/heic-to/NOTICE.txt。
+GeoGebra 演示按需从官方站点加载，使用条款见 https://www.geogebra.org/license 。AI 服务费用及使用条件由所选服务商决定。
+
