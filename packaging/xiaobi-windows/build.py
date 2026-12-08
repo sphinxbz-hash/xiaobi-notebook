@@ -39,6 +39,9 @@ def add_bundle(archive):
     # Next 和 Prisma 的构建元数据写有绝对目录；目标电脑通过部署目录定位文件。
     paths = {str(ROOT), ROOT.as_posix(), json.dumps(str(ROOT), ensure_ascii=False)[1:-1]}
     for file in sorted(BUNDLE.rglob("*")):
+        # Prisma 下载缓存不参与运行，缓存键会令 Windows 用户目录下的路径过长。
+        if ".cache" in file.relative_to(BUNDLE).parts:
+            continue
         if file.is_symlink() or file.is_junction():
             raise ValueError("部署包中存在链接：" + file.name)
         if not file.is_file():
