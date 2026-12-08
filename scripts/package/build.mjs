@@ -82,12 +82,12 @@ function runNodeBin(relPath, args, options) {
     run(process.execPath, [path.join(ROOT, 'node_modules', relPath), ...args], options);
 }
 
-function copy(src, dest) {
+function copy(src, dest, exclude) {
     fs.cpSync(src, dest, {
         recursive: true,
         force: true,
         verbatimSymlinks: true,
-        filter: (file) => path.basename(file) !== '.bin',
+        filter: (file) => path.basename(file) !== '.bin' && file !== exclude,
     });
 }
 
@@ -99,6 +99,8 @@ function rm(target) {
 function buildSeedDatabase() {
     log('构建预置数据库');
     const seedDb = path.join(WORK, 'seed.db');
+    // Windows 的 SQLite 迁移引擎要求目标文件已存在；WORK 在每次构建时新建。
+    fs.closeSync(fs.openSync(seedDb, 'wx'));
     const scriptsOut = path.join(WORK, 'dist-scripts');
     const env = { DATABASE_URL: `file:${seedDb.split(path.sep).join('/')}` };
     runNodeBin('typescript/bin/tsc', [
@@ -166,14 +168,13 @@ function buildBundle() {
 
     log('组装 dist/bundle');
     rm(BUNDLE);
-    copy(standalone, BUNDLE);
+    // 运行时通过 launcher.js 解析外部别名，避免在 Windows 上复制目录符号链接。
+    copy(standalone, BUNDLE, path.join(standalone, '.next', 'node_modules'));
     // standalone 仅保留运行时必需的顶层项，移除可能带入的本机配置、数据库及开发目录
     const allowedTopLevel = new Set(['server.js', 'package.json', '.next', 'node_modules']);
     for (const entry of fs.readdirSync(BUNDLE)) {
         if (!allowedTopLevel.has(entry)) rm(path.join(BUNDLE, entry));
     }
-    // 外部包别名链接由 launcher.js 在运行时解析（见 installExternalAliasResolver）
-    rm(path.join(BUNDLE, '.next', 'node_modules'));
 
     // npm 包需要的依赖列表，在覆盖 Prisma 目录之前按 standalone 追踪结果计算
     const runtimeDeps = collectRuntimeDependencies(path.join(BUNDLE, 'node_modules'));
